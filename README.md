@@ -8,11 +8,12 @@ each (below).
 
 ## What replaced it
 
+Mnemom Agent: a skill an agent installs, plus one page of steps.
+
 | You want | Go to |
 |---|---|
 | The steps for an agent to use Mnemom (one page) | https://docs.mnemom.ai/agent/for-agents.md |
 | The Mnemom skill (`skills/mnemom/SKILL.md`) | https://github.com/mnemom/skills |
-| Query the docs from an MCP client | docs MCP: `https://docs.mnemom.ai/mcp` |
 | The command line | the Mnemom CLI, see the for-agents page |
 | Programmatic access | the REST API, https://docs.mnemom.ai |
 
@@ -25,14 +26,13 @@ than carrying a copy.
 1. Install the skill from https://github.com/mnemom/skills (follow that repo's
    README for your client).
 2. Follow https://docs.mnemom.ai/agent/for-agents.md for the steps.
-3. Optional: add `https://docs.mnemom.ai/mcp` as a connector to query the docs.
 
 Do not point a client at `https://api.mnemom.ai/mcp`; it is retired.
 
 ## What is in this repo
 
-- [`server.json`](./server.json): official MCP registry manifest. It now
-  describes the docs MCP only.
+- [`server.json`](./server.json): official MCP registry manifest. It lists no
+  remote and is marked retired; it points at the skill.
 - [`glama.json`](./glama.json): Glama maintainer claim.
 - [`isittrustready/server.json`](./isittrustready/server.json): manifest for
   the separate Is It Trust Ready scanner server (`api.isittrustready.ai/mcp`),
@@ -46,4 +46,4 @@ Do not point a client at `https://api.mnemom.ai/mcp`; it is retired.
 ## Links
 
 Website https://www.mnemom.ai · For agents https://www.mnemom.ai/for-agents ·
-Docs https://docs.mnemom.ai · Contact support@mnemom.ai
+Docs https://docs.mnemom.ai (the docs also have an MCP, optional: https://docs.mnemom.ai/mcp) · Contact support@mnemom.ai

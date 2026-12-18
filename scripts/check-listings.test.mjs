@@ -19,3 +19,19 @@ test("server manifests keep the fields the registry schema requires", () => {
       assert.ok(j[k], `${rel(f)} missing ${k}`);
   }
 });
+
+test("no listing names a retired or docs MCP as a remote", () => {
+  const bad = /https:\/\/(api|docs)\.mnemom\.ai\/mcp(?![A-Za-z0-9_-])/;
+  for (const f of jsonFiles()) {
+    const j = load(f);
+    const urls = [...urlsIn(j.remotes ?? [])];
+    assert.deepEqual(urls.filter((u) => bad.test(u)), [], rel(f));
+    assert.equal(JSON.stringify(j).match(bad), null, `${rel(f)} names a retired/docs MCP URL`);
+  }
+});
+
+test("main server.json has no remote and is marked retired", () => {
+  const j = load(jsonFiles().find((p) => rel(p) === "server.json"));
+  assert.equal(j.remotes, undefined);
+  assert.equal(j._meta["io.modelcontextprotocol.registry/publisher-provided"].status, "retired");
+});

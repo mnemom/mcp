@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.mnemom/mnemom",
-  "title": "Mnemom — docs MCP (control-plane MCP retired)",
-  "description": "Mnemom documentation MCP. The control-plane MCP is retired; use the Mnemom skill, CLI or REST API.",
+  "title": "Mnemom (retired — use the Mnemom skill)",
+  "description": "Retired. The Mnemom MCP server no longer exists; use the Mnemom skill: https://github.com/mnemom/skills",
   "version": "3.0.0",
   "websiteUrl": "https://docs.mnemom.ai/agent/for-agents.md",
   "repository": {
@@ -18,10 +18,11 @@
       "mimeType": "image/png"
     }
   ],
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://docs.mnemom.ai/mcp"
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "status": "retired",
+      "replacedBy": "https://github.com/mnemom/skills",
+      "steps": "https://docs.mnemom.ai/agent/for-agents.md"
     }
-  ]
+  }
 }
