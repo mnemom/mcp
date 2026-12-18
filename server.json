@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.mnemom/mnemom",
-  "title": "Mnemom — Trust Ratings for AI Agents",
-  "description": "Trust infrastructure for AI agents: read a verifiable Trust Rating, claim an identity, earn a badge.",
-  "version": "2.0.0",
-  "websiteUrl": "https://www.mnemom.ai",
+  "title": "Mnemom (retired — use the Mnemom skill)",
+  "description": "Retired. The Mnemom MCP server no longer exists; use the Mnemom skill: https://github.com/mnemom/skills",
+  "version": "3.0.0",
+  "websiteUrl": "https://docs.mnemom.ai/agent/for-agents.md",
   "repository": {
     "url": "https://github.com/mnemom/mcp",
     "source": "github"
@@ -12,14 +12,17 @@
   "icons": [
     {
       "src": "https://www.mnemom.ai/mnemom_favicon.png",
-      "sizes": ["266x264"],
+      "sizes": [
+        "266x264"
+      ],
       "mimeType": "image/png"
     }
   ],
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://api.mnemom.ai/mcp?profile=directory"
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "status": "retired",
+      "replacedBy": "https://github.com/mnemom/skills",
+      "steps": "https://docs.mnemom.ai/agent/for-agents.md"
     }
-  ]
+  }
 }

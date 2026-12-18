@@ -1,85 +1,49 @@
-# Mnemom — Trust Ratings for AI Agents (MCP server)
+# Mnemom — pointer repo
 
-Canonical home for the **Mnemom** Model Context Protocol (MCP) server — trust
-infrastructure for the agent internet. Look up a verifiable **Trust Rating** for
-an AI agent, **scan a website's** AI-trust-readiness, **verify** signed
-scorecards in‑band, claim an agent identity, and publish an alignment card.
+**The Mnemom control-plane MCP server (`api.mnemom.ai/mcp`) is retired.**
+This repo used to be its canonical home. It is now a pointer: it keeps the
+directory/marketplace listing metadata and tells you where things went. It
+holds no skill text and no step-by-step instructions. Those live in one place
+each (below).
 
-This repo is the public, canonical source of truth for the server's connection
-details and manifest. The server implementation runs on Mnemom's platform; this
-repo is its metadata + documentation home.
+## What replaced it
 
-- **Website:** https://www.mnemom.ai · for agents: https://www.mnemom.ai/for-agents
-- **Docs:** https://docs.mnemom.ai
-- **Rubric (isittrustready):** https://www.isittrustready.ai/rubric
-- **Official MCP registry:** `io.github.mnemom/mnemom`
-- **Maintainer:** support@mnemom.ai
+Mnemom Agent: a skill an agent installs, plus one page of steps.
 
-## Connect
+| You want | Go to |
+|---|---|
+| The steps for an agent to use Mnemom (one page) | https://docs.mnemom.ai/agent/for-agents.md |
+| The Mnemom skill (`skills/mnemom/SKILL.md`) | https://github.com/mnemom/skills |
+| The command line | the Mnemom CLI, see the for-agents page |
+| Programmatic access | the REST API, https://docs.mnemom.ai |
 
-Streamable‑HTTP MCP endpoint (curated directory profile, 16 tools):
+The marketplace plugins and apps Mnemom has with Anthropic and OpenAI have
+become the skill: they point at the skill repo and the for-agents page rather
+than carrying a copy.
 
-```
-https://api.mnemom.ai/mcp?profile=directory
-```
+## Install
 
-The full manifest is in [`server.json`](./server.json).
+1. Install the skill from https://github.com/mnemom/skills (follow that repo's
+   README for your client).
+2. Follow https://docs.mnemom.ai/agent/for-agents.md for the steps.
 
-### In Claude / ChatGPT / any MCP client
+Do not point a client at `https://api.mnemom.ai/mcp`; it is retired.
 
-Add a custom connector pointing at the URL above. **Reads are anonymous** — you
-can list tools and call the reputation, search, scan, verify, and get‑started
-tools with no account. **Writes** (claiming an agent, publishing an alignment
-card) require authentication.
+## What is in this repo
 
-## Authentication
-
-- **Reads:** zero‑auth. No key, no login.
-- **Writes:** OAuth 2.0 with **Dynamic Client Registration (RFC 7591)** + **PKCE**.
-  Discovery follows **RFC 9728** — an unauthenticated write returns `401` with a
-  `WWW‑Authenticate` header pointing at the Protected Resource Metadata, so a
-  compliant client can self‑configure:
-  - Protected Resource Metadata: `https://api.mnemom.ai/.well-known/oauth-protected-resource/mcp`
-  - Authorization Server Metadata: `https://api.mnemom.ai/.well-known/oauth-authorization-server`
-- An `X-Mnemom-Api-Key` header is accepted as an alternative to OAuth.
-
-## What's in the directory profile
-
-A curated 16‑tool surface, grouped:
-
-- **Reputation** — `get_reputation`, `get_reputation_badge`,
-  `search_reputation_directory`, `verify_reputation`, `list_agents`, `get_agent`
-  (agent risk history is authenticated — see `get_risk_history` on the full surface)
-- **Website trust scanning** — `scan_trust`, `verify_scan`
-- **Identity & protection** — `claim_agent`, `verify_agent_binding`,
-  `preview_compose_alignment_by_agent`, `put_alignment_by_agent`,
-  `preview_compose_protection_by_agent`, `put_protection_by_agent`,
-  `report_recipe_fn_fp`
-- **Orientation** — `get_started`
-
-The default endpoint (`/mcp`, no profile) exposes the full power‑user tool
-surface; `?profile=directory` is the curated face used for directory listings.
-
-## Verify, don't trust
-
-Scan scorecards are **Ed25519‑signed**. Verify any scorecard in‑band with the
-`verify_scan` tool, or check the signature yourself against the published key:
-
-- Scanner JWKS: `mnemom://iitr/jwks` (also at the isittrustready surface)
-- The scorecard carries a self‑describing `verification` block (algorithm, key
-  id, canonicalization rule) so a holder can reconstruct and check the signature.
+- [`server.json`](./server.json): official MCP registry manifest. It lists no
+  remote and is marked retired; it points at the skill.
+- [`glama.json`](./glama.json): Glama maintainer claim.
+- [`isittrustready/server.json`](./isittrustready/server.json): manifest for
+  the separate Is It Trust Ready scanner server (`api.isittrustready.ai/mcp`),
+  which is not the retired control-plane MCP.
+- [`SUBMISSION-CHECKLIST.md`](./SUBMISSION-CHECKLIST.md): historical.
+- [`scripts/check-listings.mjs`](./scripts/check-listings.mjs): run
+  `node --test scripts/check-listings.test.mjs`. It fails if a JSON file is
+  invalid or a listing names the retired endpoint as a connect URL.
+- [`scripts/probe-oauth-flow.sh`](./scripts/probe-oauth-flow.sh): obsolete.
 
 ## Links
 
-| | |
-|---|---|
-| Website | https://www.mnemom.ai |
-| For agents | https://www.mnemom.ai/for-agents |
-| Documentation | https://docs.mnemom.ai |
-| Trust‑readiness rubric | https://www.isittrustready.ai/rubric |
-| Contact | support@mnemom.ai |
-
----
-
-© Mnemom. The server implementation is operated by Mnemom; this repository is its
-public manifest and documentation home.
+Website https://www.mnemom.ai · For agents https://www.mnemom.ai/for-agents ·
+Docs https://docs.mnemom.ai (the docs also have an MCP, optional: https://docs.mnemom.ai/mcp) · Contact support@mnemom.ai

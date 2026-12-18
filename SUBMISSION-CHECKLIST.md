@@ -1,3 +1,8 @@
+> **Historical.** This checklist was written for the 2026 OpenAI MCP directory
+> resubmission of the control-plane MCP (`api.mnemom.ai/mcp`), which is retired.
+> Do not follow it. The skill lives in https://github.com/mnemom/skills and the
+> steps are at https://docs.mnemom.ai/agent/for-agents.md. Kept for the record.
+
 # OpenAI MCP directory — pre-resubmission checklist (v2.0.4)
 
 ## Problem statement
