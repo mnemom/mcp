@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# OBSOLETE: the control-plane MCP (api.mnemom.ai/mcp) this probed is retired.
+# Kept only as a record of the MNE-7770 check; it no longer tests anything live.
+# Skill: https://github.com/mnemom/skills  Steps: https://docs.mnemom.ai/agent/for-agents.md
 # probe-oauth-flow.sh — live OAuth/DCR probe against a REAL deployed ring
 # (production https://api.mnemom.ai by default). No mocks, no local server, no pre-provisioned
 # credentials. It reproduces what the OpenAI MCP directory reviewer's client
